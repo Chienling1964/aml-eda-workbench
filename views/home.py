@@ -77,18 +77,25 @@ if rc[0].button("📄 改用原始交易資料（12 欄，V1 對照）", type="p
     df = pd.read_csv(DATA / "saml_10k_raw.csv")
     st.session_state.data_raw = df
     st.session_state.data_source = "原始交易資料：saml_10k_raw.csv（10,000 筆交易，12 欄）"
+    _msg = "✅ 已切換為原始交易資料（10,000 筆交易 × 12 欄）。現在點左邊任何一頁，分析的都是原始欄位。"
     st.session_state.codebook = build_codebook(df)
     for k in ("data_step1", "data_clean", "table1", "bivar_all"):
         st.session_state.pop(k, None)
+    st.session_state["_switched"] = _msg
     st.rerun()
 if rc[1].button("🏦 改回帳戶層級資料（25＋1，報告用）"):
     df = load_default()
     st.session_state.data_raw = df
     st.session_state.data_source = "預設：saml_accounts_clean.csv（158,040 個帳戶）"
+    _msg = "✅ 已切換回帳戶層級資料（158,040 個帳戶，25＋1 變數）。"
     st.session_state.codebook = build_codebook(df)
     for k in ("data_step1", "data_clean", "table1", "bivar_all"):
         st.session_state.pop(k, None)
+    st.session_state["_switched"] = _msg
     st.rerun()
+
+if "_switched" in st.session_state:
+    st.success(st.session_state.pop("_switched"))
 
 st.subheader("使用其他資料")
 st.caption("可以上傳自己的 CSV 取代預設資料（例如只取部分帳戶）。上傳後 PART 1、PART 2 的處理會重置。")

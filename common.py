@@ -91,6 +91,9 @@ def current_stage() -> str:
         return "PART 2 完成（最終清理資料）"
     if "data_step1" in st.session_state:
         return "PART 1 完成（變數已處理）"
+    df = st.session_state.get("data_raw")
+    if df is not None and "Is_laundering" in df.columns and TARGET not in df.columns:
+        return "📄 原始交易資料（V1 對照，12 欄）"
     return "帳戶層級資料（未經 PART 1／2 處理）"
 
 
