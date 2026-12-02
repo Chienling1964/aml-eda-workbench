@@ -1,13 +1,12 @@
 import pandas as pd
 import streamlit as st
 
-from common import build_codebook
+from common import page_header, build_codebook
 
 TYPES = ["Numeric (Ordinal or Interval or Ratio)", "Categorical (Nominal)", "Categorical (Binary)",
          "Target (Binary)", "ID"]
 
-st.header("PART 1｜Codebook 與變數檢查")
-st.caption("這一段處理**變數**：確認每個變數的型態與量尺，決定要保留或刪除哪些變數。")
+page_header("📋 PART 1｜Codebook 與變數檢查", "這一段處理<b>變數</b>：確認每個變數的型態與量尺，決定要保留或刪除哪些變數。", "資料前處理")
 
 raw = st.session_state.data_raw
 cb = st.session_state.codebook

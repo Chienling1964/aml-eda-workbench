@@ -4,10 +4,10 @@ import plotly.graph_objects as go
 import streamlit as st
 from scipy import stats
 
-from common import (GROUP_COLORS, ID_COL, ORDER_ACTIVITY, TARGET, cohens_d, cramers_v, current_df, effect_label,
+from common import (page_header, GROUP_COLORS, ID_COL, ORDER_ACTIVITY, TARGET, cohens_d, cramers_v, current_df, effect_label,
                     fmt_p, rank_biserial, var_lists)
 
-st.header("🔗 雙變數關聯分析")
+page_header("🔗 雙變數關聯分析", "所有特徵 vs 目標一鍵檢定與效果量排序；或任選兩個變數，依量尺自動選擇檢定方法。", "探索式分析")
 df = current_df()
 nums, cats = var_lists(df)
 nums = [c for c in nums if not c.startswith("is_outlier") and not c.endswith("_missing")]

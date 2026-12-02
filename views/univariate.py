@@ -5,9 +5,9 @@ import streamlit as st
 from plotly.subplots import make_subplots
 from scipy import stats
 
-from common import GROUP_COLORS, ID_COL, TARGET, current_df, fmt_p, normality, summary, top_k, var_lists, wilson
+from common import page_header, GROUP_COLORS, ID_COL, TARGET, current_df, fmt_p, normality, summary, top_k, var_lists, wilson
 
-st.header("📈 單一變數視覺化分析")
+page_header("📈 單一變數視覺化分析", "選一個變數，看分布形狀、Q-Q 圖與常態性；可依類別分組、切換 log1p 尺度。", "探索式分析")
 df = current_df()
 nums, cats = var_lists(df)
 cats = [c for c in cats if c != ID_COL]

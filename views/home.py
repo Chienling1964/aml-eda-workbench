@@ -2,13 +2,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from common import DATA, FACETS, TARGET, build_codebook, current_df, load_default, load_meta, model_var_check
+from common import page_header, DATA, FACETS, TARGET, build_codebook, current_df, load_default, load_meta, model_var_check
 
 meta = load_meta()
 p, s = meta["population"], meta["sampling"]
 
-st.title("🔎 反洗錢帳戶層級 EDA 工作台")
-st.caption("輔仁大學機器學習期中專案｜第二組｜資料：Anti Money Laundering Transaction Data (SAML-D)")
+page_header("🔎 反洗錢帳戶層級 EDA 工作台", "資料：Anti Money Laundering Transaction Data (SAML-D)｜以帳戶為分析單位的分層病例對照抽樣", "輔仁大學機器學習期中專案｜第二組")
 
 # ---------------------------------------------------------------- 資料切換（放在最上面）
 OPT_ACCT = "🏦 帳戶層級資料（報告用：158,040 個帳戶，25 變數＋目標）"

@@ -2,10 +2,9 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from common import ID_COL, TARGET, var_lists
+from common import page_header, ID_COL, TARGET, var_lists
 
-st.header("PART 2｜樣本品質處理")
-st.caption("這一段只處理**樣本（列）**：缺失、重複、離群值。變數的去留請回 PART 1 勾「🗑 刪除」再按【🚀 執行第一步】。")
+page_header("🧹 PART 2｜樣本品質處理", "這一段只處理<b>樣本（列）</b>：缺失、重複、離群值。變數的去留請回 PART 1 勾「🗑 刪除」再按【🚀 執行第一步】。", "資料前處理")
 
 base = st.session_state.get("data_step1", st.session_state.data_raw)
 if "data_step1" not in st.session_state:

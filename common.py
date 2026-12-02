@@ -230,3 +230,57 @@ def sidebar_status() -> None:
             st.warning(f"⚠️ 目前資料只含報告建模變數 {have}／25 個"
                        + ("" if tgt else "，且沒有目標變數") + "，不是報告用的帳戶層級資料。", icon="⚠️")
         st.caption(st.session_state.get("data_source", ""))
+
+
+# ---------------------------------------------------------------- 版面樣式（與報告同色系）
+CSS = """
+<style>
+:root{--navy:#1B2A41;--navy2:#2C4770;--orange:#F47230;--blue:#0837E2;--green:#546A2C;--bg2:#F1F4F8;}
+.block-container{padding-top:2.2rem;max-width:1400px;}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#1B2A41 0%,#25395B 100%);}
+[data-testid="stSidebar"] *{color:#E8EDF5;}
+[data-testid="stSidebar"] [data-testid="stAlert"] *{color:#1B2A41 !important;}
+[data-testid="stSidebarNav"] a{border-radius:10px;}
+[data-testid="stSidebarNav"] a:hover{background:rgba(255,255,255,.08) !important;}
+[data-testid="stSidebarNav"] a[aria-current="page"]{background:rgba(244,114,48,.28) !important;}
+[data-testid="stSidebarNav"] a[aria-current="page"] span{color:#FFFFFF !important;font-weight:700;}
+[data-testid="stSidebarNavSeparator"]{border-color:rgba(255,255,255,.15);}
+h2,h3{color:#1B2A41;}
+[data-testid="stMetric"]{background:#FFFFFF;border:1px solid #E3E8EF;border-radius:14px;padding:14px 18px;
+  box-shadow:0 2px 8px rgba(27,42,65,.06);}
+[data-testid="stMetricValue"]{color:#1B2A41;font-weight:700;}
+[data-testid="stMetricLabel"] p{color:#5F6B7A;font-weight:600;}
+.stButton>button,.stDownloadButton>button{border-radius:10px;font-weight:600;}
+[data-testid="stVerticalBlockBorderWrapper"]{border-radius:14px;}
+[data-testid="stExpander"] details{border-radius:12px;}
+[data-testid="stDataFrame"]{border-radius:10px;overflow:hidden;}
+.stTabs [data-baseweb="tab"]{font-weight:600;font-size:1rem;}
+.hero{background:linear-gradient(120deg,#1B2A41 0%,#2C4770 100%);border-radius:18px;padding:24px 30px 22px;
+  margin:0 0 18px 0;box-shadow:0 6px 18px rgba(27,42,65,.18);}
+.hero .tag{display:inline-block;background:#F47230;color:#FFFFFF;border-radius:999px;padding:3px 14px;
+  font-size:.82rem;font-weight:700;margin-bottom:10px;letter-spacing:.02em;}
+.hero h1{color:#FFFFFF !important;font-size:2rem;line-height:1.25;margin:0 0 6px 0;padding:0;}
+.hero p{color:#C9D6EA;margin:0;font-size:1rem;line-height:1.6;}
+</style>
+"""
+
+
+def inject_css() -> None:
+    st.markdown(CSS, unsafe_allow_html=True)
+    try:
+        import plotly.graph_objects as _go
+        import plotly.io as _pio
+        t = _go.layout.Template(_pio.templates["plotly_white"])
+        t.layout.colorway = ["#F47230", "#257DE0", "#546A2C", "#1B2A41", "#8C8C8C", "#E8B04B"]
+        t.layout.font = dict(color="#1B2A41")
+        _pio.templates["aml"] = t
+        _pio.templates.default = "aml"
+    except Exception:
+        pass
+
+
+def page_header(title: str, subtitle: str = "", tag: str = "") -> None:
+    import html as _h
+    tag_html = f'<div class="tag">{_h.escape(tag)}</div>' if tag else ""
+    sub_html = f"<p>{subtitle}</p>" if subtitle else ""
+    st.markdown(f'<div class="hero">{tag_html}<h1>{_h.escape(title)}</h1>{sub_html}</div>', unsafe_allow_html=True)

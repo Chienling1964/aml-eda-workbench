@@ -1,9 +1,9 @@
 import pandas as pd
 import streamlit as st
 
-from common import ID_COL, TARGET, current_df, current_stage, summary, top_k, var_lists
+from common import page_header, ID_COL, TARGET, current_df, current_stage, summary, top_k, var_lists
 
-st.header("📑 全域敘述統計 (Table 1)")
+page_header("📑 全域敘述統計（Table 1）", "一次產生全部變數的敘述統計：連續 → 類別 → 目標三區塊，可依是否可疑分組比較並下載。", "探索式分析")
 df = current_df()
 nums, cats = var_lists(df)
 nums = [c for c in nums if not c.startswith("is_outlier") and not c.endswith("_missing")]

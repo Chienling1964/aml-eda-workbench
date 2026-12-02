@@ -6,7 +6,9 @@ import streamlit as st
 
 st.set_page_config(page_title="AML 帳戶 EDA 工作台", page_icon="🔎", layout="wide")
 
-from common import init_state, sidebar_status  # noqa: E402
+from common import init_state, inject_css, sidebar_status  # noqa: E402
+
+inject_css()
 
 init_state()
 

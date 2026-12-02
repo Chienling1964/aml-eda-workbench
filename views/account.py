@@ -3,10 +3,9 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from common import ID_COL, TARGET, load_account_tx, load_default, load_label_info
+from common import page_header, ID_COL, TARGET, load_account_tx, load_default, load_label_info
 
-st.header("🧾 帳戶交易明細")
-st.caption("實務上的觀察方式：把一個帳戶在整段期間的所有轉入／轉出攤開來看。")
+page_header("🧾 帳戶交易明細", "實務上的觀察方式：把一個帳戶在整段期間的所有轉入／轉出攤開來看。", "探索式分析")
 
 base = load_default()
 info = load_label_info()
