@@ -51,6 +51,8 @@ st.markdown("原始 SAML-D 有 12 個交易層級欄位（時間、帳戶、金�
 _have, _tgt = model_var_check(current_df())
 if _have == 25 and _tgt:
     st.success("目前載入的資料包含全部 25 個建模變數與目標變數。", icon="✅")
+elif "Is_laundering" in current_df().columns:
+    st.info("目前使用的是原始交易資料（V1 對照，12 欄）。要看報告的 25＋1 變數，請按下方「改回帳戶層級資料」。", icon="📄")
 else:
     st.warning(f"目前載入的資料只含 {_have}／25 個建模變數"
                + ("" if _tgt else "，且沒有目標變數")
@@ -66,6 +68,27 @@ with _cols[3]:
 
 st.subheader("為什麼以帳戶為單位？")
 st.dataframe(pd.read_csv(DATA / "tx_sampling_comparison.csv"), hide_index=True, use_container_width=True)
+
+st.subheader("切換資料：原始交易資料（V1 對照）／帳戶層級資料（報告 25＋1）")
+st.markdown("- **原始交易資料** `saml_10k_raw.csv`：V1 版的 10,000 筆交易、原始 12 個欄位，每列＝一筆交易。用來對照「為什麼要改成帳戶層級」。\n"
+            "- **帳戶層級資料**（預設）`saml_accounts_clean.csv`：158,040 個帳戶、25 個建模變數＋目標，報告 p.8 之後的分析都用這份。")
+rc = st.columns(2)
+if rc[0].button("📄 改用原始交易資料（12 欄，V1 對照）", type="primary"):
+    df = pd.read_csv(DATA / "saml_10k_raw.csv")
+    st.session_state.data_raw = df
+    st.session_state.data_source = "原始交易資料：saml_10k_raw.csv（10,000 筆交易，12 欄）"
+    st.session_state.codebook = build_codebook(df)
+    for k in ("data_step1", "data_clean", "table1", "bivar_all"):
+        st.session_state.pop(k, None)
+    st.rerun()
+if rc[1].button("🏦 改回帳戶層級資料（25＋1，報告用）"):
+    df = load_default()
+    st.session_state.data_raw = df
+    st.session_state.data_source = "預設：saml_accounts_clean.csv（158,040 個帳戶）"
+    st.session_state.codebook = build_codebook(df)
+    for k in ("data_step1", "data_clean", "table1", "bivar_all"):
+        st.session_state.pop(k, None)
+    st.rerun()
 
 st.subheader("使用其他資料")
 st.caption("可以上傳自己的 CSV 取代預設資料（例如只取部分帳戶）。上傳後 PART 1、PART 2 的處理會重置。")

@@ -221,6 +221,8 @@ def sidebar_status() -> None:
         have, tgt = model_var_check(df)
         if have == 25 and tgt:
             st.caption("✅ 含報告的 25 個建模變數＋1 個目標（另有 account_id）")
+        elif "Is_laundering" in df.columns:
+            st.info("📄 目前是原始交易資料（V1 對照，12 欄）。回首頁可改回報告用的 25＋1 帳戶資料。")
         else:
             st.warning(f"⚠️ 目前資料只含報告建模變數 {have}／25 個"
                        + ("" if tgt else "，且沒有目標變數") + "，不是報告用的帳戶層級資料。", icon="⚠️")
