@@ -26,11 +26,12 @@ edited = st.data_editor(
     cb[["變數", "中文說明", "型態", "量尺", "角色", "有效 n", "缺失樣本數", "缺失率", "因型態轉換造成的缺失",
         "目前缺失", "刪除後增加完整樣本數", "缺失原因", "刪除"]],
     column_config={
-        "型態": st.column_config.SelectboxColumn("型態", options=TYPES, width="medium",
+        "型態": st.column_config.SelectboxColumn("型態", options=TYPES, width="large",
                                                help="可修改：數值變數會轉成數字，類別變數會轉成文字"),
         "缺失率": st.column_config.ProgressColumn("缺失率", format="percent", min_value=0, max_value=1),
         "刪除": st.column_config.CheckboxColumn("🗑 刪除", help="勾選後按「執行第一步」刪除這個變數"),
         "中文說明": st.column_config.TextColumn(width="large"),
+        "角色": st.column_config.TextColumn(width="large"),
     },
     disabled=["變數", "有效 n", "缺失樣本數", "缺失率", "因型態轉換造成的缺失", "目前缺失", "刪除後增加完整樣本數"],
     hide_index=True, use_container_width=True, height=560, key="cb_editor",

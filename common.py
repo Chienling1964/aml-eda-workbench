@@ -99,7 +99,7 @@ def current_stage() -> str:
 
 # ---------------------------------------------------------------- 變數型態
 def guess_type(s: pd.Series, name: str) -> str:
-    if name == ID_COL:
+    if name == ID_COL or name in ("Sender_account", "Receiver_account"):
         return "ID"
     if name == TARGET:
         return "Target (Binary)"
@@ -248,8 +248,13 @@ CSS = """
 h2,h3{color:#1B2A41;}
 [data-testid="stMetric"]{background:#FFFFFF;border:1px solid #E3E8EF;border-radius:14px;padding:14px 18px;
   box-shadow:0 2px 8px rgba(27,42,65,.06);}
-[data-testid="stMetricValue"]{color:#1B2A41;font-weight:700;}
+[data-testid="stMetricValue"]{color:#1B2A41;font-weight:700;font-size:clamp(1.15rem,1.55vw,1.85rem) !important;}
+[data-testid="stMetricValue"],[data-testid="stMetricValue"] *{white-space:normal !important;overflow:visible !important;
+  text-overflow:clip !important;overflow-wrap:anywhere;line-height:1.25;}
+[data-testid="stMetricLabel"],[data-testid="stMetricLabel"] *{white-space:normal !important;overflow:visible !important;
+  text-overflow:clip !important;}
 [data-testid="stMetricLabel"] p{color:#5F6B7A;font-weight:600;}
+[data-testid="stMetric"]{padding:12px 14px;min-width:0;}
 .stButton>button,.stDownloadButton>button{border-radius:10px;font-weight:600;}
 [data-testid="stVerticalBlockBorderWrapper"]{border-radius:14px;}
 [data-testid="stExpander"] details{border-radius:12px;}
