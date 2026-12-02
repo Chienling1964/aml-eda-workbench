@@ -2,7 +2,7 @@
   "dataset": "Anti Money Laundering Transaction Data (SAML-D)",
   "source": "https://www.kaggle.com/datasets/berkanoztas/synthetic-transaction-monitoring-dataset-aml",
   "generated_at": "2026-11-30T05:00:30",
-  "design": "B2：帳戶層級病例對照抽樣（可疑帳戶全收、正常帳戶分層比例抽樣 1:19）",
+  "design": "B2：帳戶層級分層對照抽樣（可疑帳戶全收、正常帳戶分層比例抽樣 1:19）",
   "observation_window": [
     "2022-10-07 10:35:19",
     "2023-08-23 10:57:12"

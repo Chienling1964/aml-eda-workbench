@@ -7,7 +7,7 @@ from common import page_header, DATA, FACETS, TARGET, build_codebook, current_df
 meta = load_meta()
 p, s = meta["population"], meta["sampling"]
 
-page_header("🔎 反洗錢帳戶層級 EDA 工作台", "資料：Anti Money Laundering Transaction Data (SAML-D)｜以帳戶為分析單位的分層病例對照抽樣", "輔仁大學機器學習期中專案｜第二組")
+page_header("🔎 反洗錢帳戶層級 EDA 工作台", "資料：Anti Money Laundering Transaction Data (SAML-D)｜以帳戶為分析單位的分層對照抽樣（可疑帳戶全收＋正常帳戶分層抽樣）", "輔仁大學機器學習期中專案｜第二組")
 
 # ---------------------------------------------------------------- 資料切換（放在最上面）
 OPT_ACCT = "🏦 帳戶層級資料（報告用：158,040 個帳戶，25 變數＋目標）"
