@@ -10,6 +10,34 @@ p, s = meta["population"], meta["sampling"]
 st.title("🔎 反洗錢帳戶層級 EDA 工作台")
 st.caption("輔仁大學機器學習期中專案｜第二組｜資料：Anti Money Laundering Transaction Data (SAML-D)")
 
+# ---------------------------------------------------------------- 資料切換（放在最上面）
+OPT_ACCT = "🏦 帳戶層級資料（報告用：158,040 個帳戶，25 變數＋目標）"
+OPT_RAW = "📄 原始交易資料（V1 對照：10,000 筆交易，原始 12 欄）"
+_is_raw = "Is_laundering" in current_df().columns and TARGET not in current_df().columns
+with st.container(border=True):
+    choice = st.radio("**👉 選擇要分析的資料**（選好後，點左邊任何一頁都會用這份資料）",
+                      [OPT_ACCT, OPT_RAW], index=1 if _is_raw else 0)
+    if choice == OPT_RAW and not _is_raw:
+        df = pd.read_csv(DATA / "saml_10k_raw.csv")
+        st.session_state.data_raw = df
+        st.session_state.data_source = "原始交易資料：saml_10k_raw.csv（10,000 筆交易，12 欄）"
+        st.session_state.codebook = build_codebook(df)
+        for k in ("data_step1", "data_clean", "table1", "bivar_all"):
+            st.session_state.pop(k, None)
+        st.rerun()
+    if choice == OPT_ACCT and _is_raw:
+        df = load_default()
+        st.session_state.data_raw = df
+        st.session_state.data_source = "預設：saml_accounts_clean.csv（158,040 個帳戶）"
+        st.session_state.codebook = build_codebook(df)
+        for k in ("data_step1", "data_clean", "table1", "bivar_all"):
+            st.session_state.pop(k, None)
+        st.rerun()
+    if _is_raw:
+        st.info("目前使用：**原始交易資料**（每列＝一筆交易，12 個原始欄位）。用來對照「為什麼要改成帳戶層級」。", icon="📄")
+    else:
+        st.success("目前使用：**帳戶層級資料**（每列＝一個帳戶，25 個建模變數＋目標），與報告 p.8 之後的分析相同。", icon="🏦")
+
 st.markdown(
     "實務上判斷洗錢，不會只看單筆交易，而是看**一個客戶在一段期間內的所有資金進出**。"
     "SAML-D 沒有客戶 ID，所以本專案以 **帳戶（Sender / Receiver account）** 當作客戶，"
@@ -52,7 +80,7 @@ _have, _tgt = model_var_check(current_df())
 if _have == 25 and _tgt:
     st.success("目前載入的資料包含全部 25 個建模變數與目標變數。", icon="✅")
 elif "Is_laundering" in current_df().columns:
-    st.info("目前使用的是原始交易資料（V1 對照，12 欄）。要看報告的 25＋1 變數，請按下方「改回帳戶層級資料」。", icon="📄")
+    st.info("目前使用的是原始交易資料（V1 對照，12 欄）。要看報告的 25＋1 變數，請在頁面最上方改選「帳戶層級資料」。", icon="📄")
 else:
     st.warning(f"目前載入的資料只含 {_have}／25 個建模變數"
                + ("" if _tgt else "，且沒有目標變數")
@@ -68,34 +96,6 @@ with _cols[3]:
 
 st.subheader("為什麼以帳戶為單位？")
 st.dataframe(pd.read_csv(DATA / "tx_sampling_comparison.csv"), hide_index=True, use_container_width=True)
-
-st.subheader("切換資料：原始交易資料（V1 對照）／帳戶層級資料（報告 25＋1）")
-st.markdown("- **原始交易資料** `saml_10k_raw.csv`：V1 版的 10,000 筆交易、原始 12 個欄位，每列＝一筆交易。用來對照「為什麼要改成帳戶層級」。\n"
-            "- **帳戶層級資料**（預設）`saml_accounts_clean.csv`：158,040 個帳戶、25 個建模變數＋目標，報告 p.8 之後的分析都用這份。")
-rc = st.columns(2)
-if rc[0].button("📄 改用原始交易資料（12 欄，V1 對照）", type="primary"):
-    df = pd.read_csv(DATA / "saml_10k_raw.csv")
-    st.session_state.data_raw = df
-    st.session_state.data_source = "原始交易資料：saml_10k_raw.csv（10,000 筆交易，12 欄）"
-    _msg = "✅ 已切換為原始交易資料（10,000 筆交易 × 12 欄）。現在點左邊任何一頁，分析的都是原始欄位。"
-    st.session_state.codebook = build_codebook(df)
-    for k in ("data_step1", "data_clean", "table1", "bivar_all"):
-        st.session_state.pop(k, None)
-    st.session_state["_switched"] = _msg
-    st.rerun()
-if rc[1].button("🏦 改回帳戶層級資料（25＋1，報告用）"):
-    df = load_default()
-    st.session_state.data_raw = df
-    st.session_state.data_source = "預設：saml_accounts_clean.csv（158,040 個帳戶）"
-    _msg = "✅ 已切換回帳戶層級資料（158,040 個帳戶，25＋1 變數）。"
-    st.session_state.codebook = build_codebook(df)
-    for k in ("data_step1", "data_clean", "table1", "bivar_all"):
-        st.session_state.pop(k, None)
-    st.session_state["_switched"] = _msg
-    st.rerun()
-
-if "_switched" in st.session_state:
-    st.success(st.session_state.pop("_switched"))
 
 st.subheader("使用其他資料")
 st.caption("可以上傳自己的 CSV 取代預設資料（例如只取部分帳戶）。上傳後 PART 1、PART 2 的處理會重置。")
