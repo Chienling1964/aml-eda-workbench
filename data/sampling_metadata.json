@@ -1,0 +1,76 @@
+{
+  "dataset": "Anti Money Laundering Transaction Data (SAML-D)",
+  "source": "https://www.kaggle.com/datasets/berkanoztas/synthetic-transaction-monitoring-dataset-aml",
+  "generated_at": "2026-11-30T05:00:30",
+  "design": "B2：帳戶層級病例對照抽樣（可疑帳戶全收、正常帳戶分層比例抽樣 1:19）",
+  "observation_window": [
+    "2022-10-07 10:35:19",
+    "2023-08-23 10:57:12"
+  ],
+  "population": {
+    "transactions": 9504852,
+    "laundering_transactions": 9873,
+    "laundering_tx_rate": 0.001039,
+    "duplicate_rows": 0,
+    "accounts": 855460,
+    "suspicious_accounts": 7902,
+    "suspicious_account_rate": 0.009237,
+    "suspicious_as_sender": 4950,
+    "suspicious_as_receiver": 4074
+  },
+  "label_definition": "Is_suspicious_account = 1：觀察期間內曾以付款方或收款方參與任一筆 Is_laundering = 1 的交易",
+  "sampling": {
+    "seed": 42,
+    "ratio_normal_per_suspicious": 19,
+    "suspicious_kept": 7902,
+    "normal_sampled": 150138,
+    "total_accounts": 158040,
+    "suspicious_share_in_sample": 0.05,
+    "normal_sampling_fraction": 0.1771,
+    "strata": "activity_band × main_payment_type，最大餘數法按比例配置",
+    "n_strata": 38,
+    "stability_seeds": [
+      42,
+      7,
+      2024
+    ],
+    "hard_negatives_in_sample": {
+      "Normal_Fan_Out": 32079,
+      "Normal_Cash_Withdrawal": 4245,
+      "Normal_Cash_Deposits": 4219,
+      "Normal_single_large": 3680,
+      "Normal_Foward": 7439
+    }
+  },
+  "transactions_of_sampled_accounts": {
+    "rows": 4077923,
+    "laundering_rows": 9873
+  },
+  "feature_settings": {
+    "near_threshold_range": [
+      9000,
+      10000
+    ],
+    "night_hours": [
+      0,
+      6
+    ],
+    "activity_bins": [
+      "0",
+      "5",
+      "20",
+      "50",
+      "100",
+      "500",
+      "inf"
+    ]
+  },
+  "excluded_from_predictors": [
+    "Laundering_type",
+    "susp_role",
+    "n_laund_tx",
+    "laund_tx_share",
+    "main_typology",
+    "account_id"
+  ]
+}

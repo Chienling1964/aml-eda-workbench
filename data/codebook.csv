@@ -1,0 +1,28 @@
+﻿variable,中文說明,面向,型態,量尺,角色,計算方式,缺失原因
+account_id,帳戶代號,識別,ID,Nominal,ID（不得當數值、不入模）,Sender_account / Receiver_account,
+n_tx,總交易筆數（轉入 + 轉出）,活躍度,Count,Ratio,Predictor（干擾因子，解讀需小心）,count(*),
+n_out,轉出筆數,資金流量,Count,Ratio,Predictor,count(dir=out),
+n_in,轉入筆數,資金流量,Count,Ratio,Predictor,count(dir=in),
+amt_out_sum,轉出總額,資金流量,Continuous,Ratio,Predictor（右偏，建議 log1p）,sum(Amount | out),
+amt_in_sum,轉入總額,資金流量,Continuous,Ratio,Predictor（右偏，建議 log1p）,sum(Amount | in),
+passthrough_ratio,過水比例 = 轉出總額 ÷ 轉入總額,資金流量,Continuous,Ratio,Predictor,amt_out_sum / amt_in_sum,結構性缺失：從未轉入（只付款帳戶）
+amt_mean,平均單筆金額,金額型態,Continuous,Ratio,Predictor（右偏）,mean(Amount),
+amt_sd,單筆金額標準差,金額型態,Continuous,Ratio,Predictor（右偏）,sd(Amount),結構性缺失：只有 1 筆交易無法計算
+amt_max,最大單筆金額,金額型態,Continuous,Ratio,Predictor（右偏）,max(Amount),
+near_threshold_share,"金額落在 9,000–9,999 的占比（拆分交易代理）",金額型態,Continuous,Ratio (0–1),Predictor,mean(9000 ≤ Amount < 10000),
+n_counterparty_out,不同收款對象數（fan-out）,網路結構,Count,Ratio,Predictor,nunique(Receiver | out),
+n_counterparty_in,不同付款對象數（fan-in）,網路結構,Count,Ratio,Predictor,nunique(Sender | in),
+cash_deposit_share,現金存入占比,支付方式,Continuous,Ratio (0–1),Predictor,mean(Payment_type = Cash Deposit),
+cash_withdrawal_share,現金提領占比,支付方式,Continuous,Ratio (0–1),Predictor,mean(Payment_type = Cash Withdrawal),
+cross_border_share,跨境交易占比（匯款與收款銀行地區不同）,地理與幣別,Continuous,Ratio (0–1),Predictor,mean(Sender_loc ≠ Receiver_loc),
+foreign_location_share,涉及非英國銀行的交易占比,地理與幣別,Continuous,Ratio (0–1),Predictor,mean(Sender_loc ≠ UK or Receiver_loc ≠ UK),
+currency_mismatch_share,付款與收款幣別不同的占比,地理與幣別,Continuous,Ratio (0–1),Predictor,mean(Payment_cur ≠ Received_cur),
+active_days,有交易的天數,時間行為,Count,Ratio,Predictor,nunique(Date),
+tx_per_active_day,每個活躍日的交易筆數,時間行為,Continuous,Ratio,Predictor,n_tx / active_days,
+night_share,夜間（00:00–05:59）交易占比,時間行為,Continuous,Ratio (0–1),Predictor,mean(hour < 6),
+weekend_share,週末交易占比,時間行為,Continuous,Ratio (0–1),Predictor,mean(dayofweek ≥ 5),
+median_dwell_hours,資金停留時間中位數（轉入後到下一筆轉出，小時）,時間行為,Continuous,Ratio,Predictor（右偏）,median(ts_next_out − ts_in),結構性缺失：只收或只付、或轉入後再無轉出
+main_payment_type,最常用的支付方式,支付方式,Categorical,Nominal（7 類）,Predictor,mode(Payment_type),
+activity_band,交易筆數級距,活躍度,Categorical,Ordinal（6 級）,分層／控制變數,cut(n_tx),
+account_role,帳戶角色（只付款／只收款／兩者）,網路結構,Categorical,Nominal（3 類）,Predictor,依 n_in、n_out,
+Is_suspicious_account,是否為可疑帳戶（0 = 正常，1 = 可疑）,目標,Categorical,Binary,Target,觀察期間內曾參與任一筆 Is_laundering = 1 的交易,
